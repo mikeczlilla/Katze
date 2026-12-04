@@ -1,0 +1,30 @@
+body {
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f4efe6;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(6, 56px);
+  gap: 4px;
+  background: #8c7a6b;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.cell {
+  width: 56px;
+  height: 56px;
+  background: #fffdf9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  border-radius: 4px;
+}
+
+.wall { background: #5c4d42; }
+.goal { background: #ffe082; }
