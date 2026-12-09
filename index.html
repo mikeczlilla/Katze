@@ -1,29 +1,57 @@
+
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katze</title>
-    <link rel="stylesheet" href="css/index.css">
-    <script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macskás játék 🐱</title>
+<link rel="stylesheet" href="css//index.css">
+</head>
 
+<body>
+
+<h1>🐱 Cica és a gyapjúgombóc</h1>
+
+<p class="info">
+  Juttasd el a gyapjúgombócot a tálkához! 🥣
+</p>
+
+<p class="info">
+  Lépések: <span id="steps">0</span>
+</p>
+
+<div id="board"></div>
+
+<button id="reset">🔄 Újrakezdés</button>
+
+<script>
 const START_MAP = [
-  "######",
-  "#P ..#",
-  "# B #",
-  "# G#",
-  "######"
+  "##########",
+  "#P       #",
+  "#        #",
+  "#        #",
+  "#        #",
+  "#  ##    #",
+  "#        #",
+  "#      G #",
+  "#        #",
+  "##########"
 ];
+
+
 
 let board = [];
 let player = { x: 1, y: 1 };
 let steps = 0;
+let won = false;
 
 function init() {
   board = START_MAP.map(row => row.split(""));
   steps = 0;
+  won = false;
+
   document.getElementById("steps").textContent = steps;
- 
+
   for (let y = 0; y < board.length; y++) {
     for (let x = 0; x < board[y].length; x++) {
       if (board[y][x] === "P") {
@@ -32,6 +60,7 @@ function init() {
       }
     }
   }
+
   render();
 }
 
@@ -43,15 +72,23 @@ function render() {
     for (let x = 0; x < board[y].length; x++) {
       const cell = document.createElement("div");
       cell.className = "cell";
+
       const tile = board[y][x];
 
-      if (tile === "#") cell.classList.add("wall");
+      if (tile === "#") {
+        cell.classList.add("wall");
+      }
+
       if (tile === "G") {
         cell.classList.add("goal");
         cell.textContent = "🥣";
       }
-      if (tile === "B") cell.textContent = "🧶";
-      if (player.x === x && player.y === y) cell.textContent = "🐱";
+
+
+
+      if (player.x === x && player.y === y) {
+        cell.textContent = "🐱";
+      }
 
       boardEl.appendChild(cell);
     }
@@ -59,30 +96,44 @@ function render() {
 }
 
 function move(dx, dy) {
+  if (won) return;
+
   const nx = player.x + dx;
   const ny = player.y + dy;
+
+  if (!board[ny] || board[ny][nx] === undefined) return;
+
   const target = board[ny][nx];
 
-  if (target === "#") return; 
-
+  if (target === "#") return;
 
   if (target === "B") {
     const nnx = nx + dx;
     const nny = ny + dy;
-    const behind = board[nny][nnx];
-    if (behind === "#" || behind === "B") return; 
 
-    board[nny][nnx] = "B";
+    if (!board[nny] || board[nny][nnx] === undefined) return;
+
+    const behind = board[nny][nnx];
+
+    if (behind === "#") return;
+
+    
     board[ny][nx] = " ";
   }
 
   player = { x: nx, y: ny };
+
   steps++;
   document.getElementById("steps").textContent = steps;
+
   render();
 
   if (board[player.y][player.x] === "G") {
-    setTimeout(() => alert(`Ügyes vagy! Meglett a tálka ${steps} lépésből!`), 50);
+    won = true;
+
+    setTimeout(() => {
+      alert(`Ügyes vagy! Meglett a tálka ${steps} lépésből! 🥣`);
+    }, 50);
   }
 }
 
@@ -94,25 +145,9 @@ window.addEventListener("keydown", (e) => {
 });
 
 document.getElementById("reset").addEventListener("click", init);
+
 init();
 </script>
-</head>
-<body>
-    <h1 style="text-align: center;">Ein Spiel mit Katzen</h1>
-
-   
-  <p>Lépések: <span id="steps">0</span></p>
-  
-  <div id="board">
-    <div class="cell">
-           <div class="cell"></div>
-    🐱
-  </div>
-        <div class="goal">🥣</div>
-    </div>
-    <div class="wal"></div>
- 
-  <button id="reset">Újrakezdés</button>
 
 </body>
 </html>
