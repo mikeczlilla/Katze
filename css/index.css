@@ -1,8 +1,8 @@
 body {
   font-family: Arial, sans-serif;
   text-align: center;
-  background: #fff1f5;
-  color: #59404b;
+  background: #f1ffff;
+  color: #405955;
 }
 
 h1 {
@@ -11,7 +11,7 @@ h1 {
 
 #board {
   display: grid;
-  grid-template-columns: repeat(10, 55px);
+  grid-template-columns: repeat(14, 55px);
   justify-content: center;
   gap: 4px;
   margin: 25px auto;
@@ -20,7 +20,7 @@ h1 {
 .cell {
   width: 55px;
   height: 55px;
-  background: #fce4ec;
+  background: #e4effc;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -29,15 +29,15 @@ h1 {
 }
 
 .wall {
-  background: #9c7890;
+  background: #789c97;
 }
 
 .goal {
-  background: #ffe082;
+  background: #9bff82;
 }
 
 button {
-  background: #ec8eae;
+  background: #8eecc8;
   color: white;
   border: none;
   padding: 12px 22px;
@@ -47,7 +47,7 @@ button {
 }
 
 button:hover {
-  background: #d96f96;
+  background: #6fd9d0;
 }
 
 .info {

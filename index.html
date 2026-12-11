@@ -4,16 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Macskás játék 🐱</title>
+<title>Katzenspiel</title>
 <link rel="stylesheet" href="css//index.css">
 </head>
 
 <body>
 
-<h1>🐱 Cica és a gyapjúgombóc</h1>
+<h1>Katzenspiel</h1>
 
 <p class="info">
-  Juttasd el a gyapjúgombócot a tálkához! 🥣
+  Juttasd el a Katze-t a tálkájához!
 </p>
 
 <p class="info">
@@ -26,29 +26,33 @@
 
 <script>
 const START_MAP = [
-  "##########",
-  "#P       #",
-  "#        #",
-  "#        #",
-  "#        #",
-  "#  ##    #",
-  "#        #",
-  "#      G #",
-  "#        #",
-  "##########"
+  "##############",
+  "#P ##   ##   #",
+  "#     #    # #",
+  "###########  #",
+  "#        #  ##",
+  "#  ###  ## ###",
+  "##  # # ##   #",
+  "### # #  ### #",
+  "##  # ##     #",
+  "## #   #######",
+  "##   #       #",
+  "########### ##",
+  "#G           #",
+  "##############"
 ];
-
-
 
 let board = [];
 let player = { x: 1, y: 1 };
 let steps = 0;
 let won = false;
+let direction = 'right';
 
 function init() {
   board = START_MAP.map(row => row.split(""));
   steps = 0;
   won = false;
+  direction = 'right';
 
   document.getElementById("steps").textContent = steps;
 
@@ -84,10 +88,25 @@ function render() {
         cell.textContent = "🥣";
       }
 
-
-
       if (player.x === x && player.y === y) {
-        cell.textContent = "🐱";
+        const img = document.createElement('img');
+        img.src = '10889.png';
+
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'contain';
+
+       if (direction === 'right') {
+    img.style.transform = 'scaleX(-1)';
+}
+
+if (direction === 'left') {
+    img.style.transform = 'scaleX(1)';
+}
+
+
+
+        cell.appendChild(img);
       }
 
       boardEl.appendChild(cell);
@@ -98,26 +117,43 @@ function render() {
 function move(dx, dy) {
   if (won) return;
 
+
+  
+  if (dx === 1) direction = 'right';
+  if (dx === -1) direction = 'left';
+
+
   const nx = player.x + dx;
   const ny = player.y + dy;
 
-  if (!board[ny] || board[ny][nx] === undefined) return;
+  if (!board[ny] || board[ny][nx] === undefined) {
+    render();
+    return;
+  }
 
   const target = board[ny][nx];
 
-  if (target === "#") return;
+  if (target === "#") {
+    render();
+    return;
+  }
 
   if (target === "B") {
     const nnx = nx + dx;
     const nny = ny + dy;
 
-    if (!board[nny] || board[nny][nnx] === undefined) return;
+    if (!board[nny] || board[nny][nnx] === undefined) {
+      render();
+      return;
+    }
 
     const behind = board[nny][nnx];
 
-    if (behind === "#") return;
+    if (behind === "#") {
+      render();
+      return;
+    }
 
-    
     board[ny][nx] = " ";
   }
 
